@@ -1,6 +1,8 @@
 namespace StripeExperiment.Contracts;
 
-public class CheckoutSession
+public sealed class CheckoutSession
 {
+    public required string Id { get; init; }
+    public required CheckoutAutomaticTax AutomaticTax { get; init; }
     
 }

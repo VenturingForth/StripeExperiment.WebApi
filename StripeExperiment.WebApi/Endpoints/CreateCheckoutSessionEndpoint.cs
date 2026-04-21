@@ -27,11 +27,13 @@ public sealed class CreateCheckoutSessionEndpoint : Endpoint<CheckoutSessionCrea
         });
     }
 
-    public override Task HandleAsync(CheckoutSessionCreateRequest request, CancellationToken ct)
+    public override async Task HandleAsync(CheckoutSessionCreateRequest request, CancellationToken ct)
     {
         try
         {
             var checkoutSession = await _checkoutSessionService.CreateAsync(request, ct);
+            
+            await SendAsync(checkoutSession, (int)HttpStatusCode.Created, ct);
         }
         catch (Exception ex)
         {
