@@ -1,6 +1,6 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StripeExperiment", "StripeExperiment\StripeExperiment.csproj", "{C9CF7C1B-C49D-4AB9-B8EC-CC776A0F001E}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StripeExperiment.WebApi", "StripeExperiment.WebApi\StripeExperiment.WebApi.csproj", "{C9CF7C1B-C49D-4AB9-B8EC-CC776A0F001E}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
