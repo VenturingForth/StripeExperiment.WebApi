@@ -1,4 +1,4 @@
-namespace StripeExperiment.Models;
+namespace StripeExperiment.Contracts;
 
 public class CheckoutSessionCreateRequest
 {

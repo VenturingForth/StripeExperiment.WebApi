@@ -1,16 +1,42 @@
+using System.Net;
+using FastEndpoints;
+using StripeExperiment.Contracts;
 using StripeExperiment.Interfaces;
-using StripeExperiment.Models;
+
 
 namespace StripeExperiment.Endpoints;
 
-public class CreateCheckoutSessionEndpoint : Endpoint<CheckoutSessionCreateRequest, CheckoutSession>
+public sealed class CreateCheckoutSessionEndpoint : Endpoint<CheckoutSessionCreateRequest, CheckoutSession>
 {
-    public CreateCheckoutSessionEndpoint()
+    private readonly ICheckoutSessionService _checkoutSessionService;
+
+    public CreateCheckoutSessionEndpoint(ICheckoutSessionService checkoutSessionService)
     {
-        
+        _checkoutSessionService = checkoutSessionService;
     }
     public override void Configure()
     {
-        
+        Post("/create-checkout-session");
+        Summary(s =>
+        {
+            s.Summary = "Create a checkout session";
+            s.Description = "Use this endpoint to create a checkout session";
+            s.Responses[201] = "Checkout session has been created successfully";
+            s.Responses[400] = "An incorrect request body was provided";
+        });
+    }
+
+    public override Task HandleAsync(CheckoutSessionCreateRequest request, CancellationToken ct)
+    {
+        try
+        {
+            var checkoutSession = await _checkoutSessionService.CreateAsync(request, ct);
+            
+            await SendAsync(checkoutSession, HttpStatusCode.Created, ct);
+        }
+        catch (Exception ex)
+        {
+            ThrowError(message: ex.Message, errorCode: HttpStatusCode.BadRequest.ToString());
+        }
     }
 }
