@@ -5,7 +5,9 @@ using Stripe;
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddFastEndpoints();
 builder.Services.AddHttpClient();
-builder.Services.AddSingleton(new StripeClient("sk_test_51TOjDGQY3octFmo5ezHfohUy6ceBUqmDPOEfkrIfusrKxj6m9qAWJr43XuwzhbKhUZmBFb1r0I5JhR8JhhH79zww00qgN0uIjr"));
+var stripeSecretKey = builder.Configuration["Stripe:SecretKey"]
+    ?? throw new InvalidOperationException("Stripe:SecretKey is not configured.");
+builder.Services.AddSingleton(new StripeClient(stripeSecretKey));
 
 var app = builder.Build();
 app.UseFastEndpoints(fe =>

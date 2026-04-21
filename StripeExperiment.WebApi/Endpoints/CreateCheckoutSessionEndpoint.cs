@@ -19,6 +19,7 @@ public sealed class CreateCheckoutSessionEndpoint : Endpoint<CheckoutSessionCrea
         Post("/create-checkout-session");
         Summary(s =>
         {
+            // TODO: Complete this summary config
             s.Summary = "Create a checkout session";
             s.Description = "Use this endpoint to create a checkout session";
             s.Responses[201] = "Checkout session has been created successfully";
@@ -31,8 +32,6 @@ public sealed class CreateCheckoutSessionEndpoint : Endpoint<CheckoutSessionCrea
         try
         {
             var checkoutSession = await _checkoutSessionService.CreateAsync(request, ct);
-            
-            await SendAsync(checkoutSession, HttpStatusCode.Created, ct);
         }
         catch (Exception ex)
         {
